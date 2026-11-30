@@ -4190,6 +4190,8 @@ async def create_tasks(
 ) -> str:
     """
     Create a visible task checklist for multi-step work so progress can be shown in chat.
+    The user watches this list while you work: call update_task(id, 'in_progress') when you begin an item and
+    update_task(id, 'completed') as soon as it is done, before you start the next one.
     Before your final answer, mark every item completed or cancelled with update_task; never end a reply with
     items pending or in_progress.
 
@@ -4244,7 +4246,8 @@ async def update_task(
 ) -> str:
     """
     Mark a single visible task item as completed, in_progress, pending, or cancelled.
-    Close every item (completed or cancelled) before your final answer.
+    Call it as you go: 'in_progress' when you begin an item, 'completed' as soon as it is done,
+    before you start the next one. Close every item (completed or cancelled) before your final answer.
 
     :param id: The task ID to update
     :param status: New status: completed, in_progress, pending, or cancelled (default: completed)

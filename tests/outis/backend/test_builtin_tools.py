@@ -63,6 +63,10 @@ assert tasks_on_branch(owned, history, 'missing') and tasks_on_branch(owned, Non
 assert tasks_on_branch([], history, 'a1b')
 assert 'before your final answer' in inspect.getdoc(create_tasks).lower()
 assert 'before your final answer' in inspect.getdoc(update_task).lower()
+# CB-36: the tools ask for a status change as each item starts and ends, not only at the end
+for tool in (create_tasks, update_task):
+    doc = inspect.getdoc(tool).lower()
+    assert 'as soon as' in doc and 'in_progress' in doc and 'before you start the next' in doc, tool.__name__
 
 stored = {}
 from open_webui.models import chats as chats_mod
